@@ -1,13 +1,14 @@
 ##Installation
-
-1. To install this package just require it in your `composer.json` with `"Chumper/Zipper": "0.6.x"`
-2. open `config/app.php`
-3. add to providers 'Chumper\Zipper\ZipperServiceProvider'
-4. add to aliases 'Zipper' => 'Chumper\Zipper\Zipper'
+1. open `composer.json`
+2. under `"require": {` add `"Chumper/Zipper": "0.6.x"`
+3. open `config/app.php`
+4. under `'providers' => [` add `'Chumper\Zipper\ZipperServiceProvider',`
+5. under `'aliases' => [` add `'Zipper' => 'Chumper\Zipper\Zipper',`
+6. run `composer update`
 
 You can now access Zipper with the `Zipper` alias.
 
-####Simple example (works grate if you are in app/Http/routes.php)
+####Simple example (works grate if you are in routes.php)
 ```php
 $files = glob('public/files/*');
 Zipper::make('public/test.zip')->add($files);
@@ -68,10 +69,10 @@ removes a single file or an array of files from the zip.
 **folder($folder)**
 
 Specify a folder to 'add files to' or 'remove files from' from the zip, example
-
-	Zipper::make('test.zip')->folder('test')->add('composer.json');
-	Zipper::make('test.zip')->folder('test')->remove('composer.json');
-
+```php
+Zipper::make('test.zip')->folder('test')->add('composer.json');
+Zipper::make('test.zip')->folder('test')->remove('composer.json');
+```
 
 **home()**
 
@@ -101,9 +102,9 @@ closes the zip and writes all changes.
 **extractTo($path)**
 
 Extracts the content of the zip archive to the specified location, for example
-
-    Zipper::make('test.zip')->folder('test')->extractTo('foo');
-
+```php
+Zipper::make('test.zip')->folder('test')->extractTo('foo');
+```
 This will go into the folder `test` in the zip file and extract the content of that folder only to the folder `foo`, this is equal to using the `Zipper::WHITELIST`.
 
 This command is really nice to get just a part of the zip file, you can also pass a 2nd & 3rd param to specify a single or an array of files that will be
@@ -112,14 +113,18 @@ white listed
 
 >**Zipper::WHITELIST**
 >
-	Zipper::make('test.zip')->extractTo('public', array('vendor'), Zipper::WHITELIST);
+```php
+Zipper::make('test.zip')->extractTo('public', array('vendor'), Zipper::WHITELIST);
+```
 Which will extract the `test.zip` into the `public` folder but **only** the folder `vendor` inside the zip will be extracted.
 
 or black listed
 
 >**Zipper::BLACKLIST**
 >
-	Zipper::make('test.zip')->extractTo('public', array('vendor'), Zipper::BLACKLIST);
+```php
+Zipper::make('test.zip')->extractTo('public', array('vendor'), Zipper::BLACKLIST);
+```
 Which will extract the `test.zip` into the `public` folder except the folder `vendor` inside the zip will not be extracted.
 
 
