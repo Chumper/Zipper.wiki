@@ -7,7 +7,7 @@
 
 You can now access Zipper with the `Zipper` alias.
 
-##Simple example (works grate if you are in app/Http/routes.php)
+####Simple example (works grate if you are in app/Http/routes.php)
 ```php
 $files = glob('public/files/*');
 Zipper::make('public/test.zip')->add($files);
