@@ -9,8 +9,8 @@ You can now access Zipper with the `Zipper` alias.
 
 ##Simple example (works grate if you are in app/Http/routes.php)
 ```php
-	$files = glob('public/files/*');
-	Zipper::make('public/test.zip')->add($files);
+$files = glob('public/files/*');
+Zipper::make('public/test.zip')->add($files);
 ```
 - by default the package will create the `test.zip` in the project route folder but in the example above we changed it to `project_folder/public/`.
 
