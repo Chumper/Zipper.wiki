@@ -1,4 +1,5 @@
-##Installation
+## Installation
+
 1. open `composer.json`
 2. under `"require": {` add `"Chumper/Zipper": "0.6.x"`
 3. open `config/app.php`
@@ -8,14 +9,16 @@
 
 You can now access Zipper with the `Zipper` alias.
 
-####Simple example (works grate if you are in routes.php)
+#### Simple example (works grate if you are in routes.php)
+
 ```php
 $files = glob('public/files/*');
 Zipper::make('public/test.zip')->add($files);
 ```
 - by default the package will create the `test.zip` in the project route folder but in the example above we changed it to `project_folder/public/`.
 
-####Another example
+#### Another example
+
 at the top of file add `use Chumper\Zipper\Zipper;`
 ```php
 $zipper = new Zipper;
@@ -43,7 +46,7 @@ The main reason i wrote this little package is the `extractTo` method since it a
 So you can for example implement an update method which will just override the changed files.
 
 
-##Functions
+## Functions
 
 **make($pathToFile)**
 
@@ -125,6 +128,7 @@ or black listed
 ```php
 Zipper::make('test.zip')->extractTo('public', array('vendor'), Zipper::BLACKLIST);
 ```
+
 Which will extract the `test.zip` into the `public` folder except the folder `vendor` inside the zip will not be extracted.
 
 
